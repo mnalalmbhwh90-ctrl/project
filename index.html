@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مناقشة المشاريع النهائية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                    <rect x="3" y="3" width="4" height="4" rx="1"/>
+                    <rect x="10" y="3" width="4" height="4" rx="1"/>
+                    <rect x="17" y="3" width="4" height="4" rx="1"/>
+                    <rect x="3" y="10" width="4" height="4" rx="1"/>
+                    <rect x="10" y="10" width="4" height="4" rx="1"/>
+                    <rect x="17" y="10" width="4" height="4" rx="1"/>
+                    <rect x="3" y="17" width="4" height="4" rx="1"/>
+                    <rect x="10" y="17" width="4" height="4" rx="1"/>
+                    <rect x="17" y="17" width="4" height="4" rx="1"/>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>مناقشة المشاريع النهائية</h1>
+                <p>احجز موعد مناقشة مشروعك مع محاضر المساق.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+    
+        <nav class="stepper" aria-label="مراحل الحجز">
+            <ul>
+                <li class="step active" data-step="1"><span class="step-num">1</span> المساق</li>
+                <li class="step" data-step="2"><span class="step-num">2</span> المحاضر</li>
+                <li class="step" data-step="3"><span class="step-num">3</span> اليوم</li>
+                <li class="step" data-step="4"><span class="step-num">4</span> الموعد</li>
+            </ul>
+        </nav>
+        <section id="step-1" class="step-section">
+            <h2>اختر المساق</h2>
+            <p>المساقات المتاحة لمناقشة المشاريع النهائية.</p>
+            <div id="courses-list" class="cards-grid"></div>
+        </section>
+        <section id="step-2" class="step-section hidden">
+            <h2>اختر المحاضر</h2>
+            <p id="selected-course-title"></p>
+            <div id="lecturers-list" class="cards-grid"></div>
+            <button type="button" id="back-to-courses">العودة إلى المساقات</button>
+        </section>
+        <section id="step-3" class="step-section hidden">
+            <h2>اختر يوم المناقشة</h2>
+            <p id="selected-lecturer-title"></p>
+            <div id="days-list" class="cards-grid"></div>
+            <button type="button" id="back-to-lecturers">العودة إلى المحاضرين</button>
+        </section>
+        <section id="step-4" class="step-section hidden">
+            <h2>اختر موعد المناقشة</h2>
+            <p id="selected-day-title"></p>
+            
+            <div class="booking-layout">
+                <div class="slots-panel">
+                    <div class="slots-header">
+                        <h3>الفترات الزمنية</h3>
+                        <span id="slot-duration-label">20 دقيقة لكل فترة</span>
+                    </div>
+                    <div id="slots-container"></div>
+                    <div class="slots-legend">
+                        <span><i class="legend-box available"></i> متاح</span>
+                        <span><i class="legend-box booked"></i> محجوز</span>
+                        <span><i class="legend-box break"></i> استراحة</span>
+                    </div>
+                </div>
+                <div class="form-panel">
+                    <div id="empty-slot-placeholder" class="placeholder-box">
+                        <div class="clock-icon">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 14"></polyline>
+                            </svg>
+                        </div>
+                        <h3>اختر فترة متاحة</h3>
+                        <p>سيظهر نموذج تسجيل بيانات الطالب هنا.</p>
+                    </div>
+
+                    <form id="booking-form" class="hidden" novalidate>
+                        <h3>بيانات الطالب</h3>
+                        <div class="form-group">
+                            <label>الموعد المختار</label>
+                            <input type="text" id="selected-slot-input" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-name">الاسم الكامل (إلزامي)</label>
+                            <input type="text" id="student-name" required minlength="3" maxlength="100" pattern="^[\u0600-\u06FFa-zA-Z\s]+$">
+                            <span class="error-msg" id="name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-id">الرقم الجامعي (إلزامي)</label>
+                            <input type="text" id="student-id" required minlength="10" maxlength="10" pattern="^\d{10}$">
+                            <span class="error-msg" id="id-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email">البريد الإلكتروني (إلزامي)</label>
+                            <input type="email" id="student-email" required maxlength="100">
+                            <span class="error-msg" id="email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-title">عنوان المشروع (إلزامي)</label>
+                            <input type="text" id="project-title" required minlength="5" maxlength="100">
+                            <span class="error-msg" id="title-error"></span>
+                        </div>
+                        <button type="submit">تأكيد الحجز</button>
+                    </form>
+                </div>
+            </div>
+            <button type="button" id="back-to-days">العودة إلى الأيام</button>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>تطبيق تعليمي، البيانات محفوظة محلياً في هذا المتصفح فقط.</p>
+    </footer>
+
+    <script src="java.js"></script>
+</body>
+</html>
